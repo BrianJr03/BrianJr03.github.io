@@ -73,15 +73,19 @@ h2:focus,main:focus{outline:none}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg .sw{width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
 .sw.oled{background:#000}.sw.light{background:#f1f4ea}.sw.blue{background:#1a2c5e}
+/* Compact switches at every width, sized to the nav text: layout pill, theme as swatches only. */
+.seg{padding:2px}
+.seg .lbl,.seg .tl{display:none}
+.seg button{min-height:28px;min-width:0;padding:0 10px;font-size:var(--t-xs)}
+.seg [data-theme-btn]{width:28px;min-width:28px;height:28px;padding:0;justify-content:center}
+.seg [data-theme-btn] .sw{width:12px;height:12px}
+.seg [data-theme-btn][aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pipe{width:2px;height:1.3em;background:var(--muted);flex:none}
+@media (min-width:760px) and (max-width:1049px){.controls{width:100%;justify-content:flex-end}.controls .pipe:first-child{display:none}}
 @media (max-width:759px){
+  .pipe{display:none}
   .mainnav{display:none}
   .controls{width:100%;justify-content:space-between}
-  .seg .lbl{display:none}
-  .seg button{padding:0 12px}
-  .seg .tl{display:none}
-  .seg [data-theme-btn]{width:44px;min-width:44px;height:44px;padding:0;justify-content:center}
-  .seg [data-theme-btn] .sw{width:18px;height:18px}
-  .seg [data-theme-btn][aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
 }
 
 /* =====================================================================

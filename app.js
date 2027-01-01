@@ -218,7 +218,7 @@ function renderIndex() {
   var all = S.projects, n = function (g) { return inGroup(g).length; };
   var h = '<div class="I">';
   h += '<section class="wrap intro" id="top" aria-labelledby="intro-h"><h1 id="intro-h">' + S.h1 + '</h1><p>' + S.bio + ' Filter the list, search it, and open any project for screenshots and links.</p>' +
-    '<ul class="facts" aria-label="At a glance"><li><b>' + all.length + '</b> projects</li><li><b>' + n('android') + '</b> for the AYN Thor</li><li><b>' + n('ios') + '</b> iOS apps</li><li><b>' + n('ps5') + '</b> PS5 mods and tools</li>' +
+    '<ul class="facts" aria-label="At a glance"><li><b>' + all.length + '</b> projects</li><li><b>' + n('android') + '</b> for the AYN Thor</li><li><b>' + n('ios') + '</b> iOS apps</li><li><b>' + n('ps5') + '</b> PS5 Mods and tools</li>' +
     '<li data-dl-sum="' + totalRepos().join(',') + '"><b class="dl-n" aria-hidden="true">' + short(sumOf(totalRepos())) + '</b> <span class="vh">' + exact(sumOf(totalRepos())) + '</span> downloads on GitHub</li></ul></section>';
   h += '<div class="tools" role="search" aria-label="Filter projects"><div class="wrap"><div class="trow">' +
     '<div class="chips" role="group" aria-label="Platform"><button class="chip" type="button" data-plat="all" aria-pressed="true">All <small>' + all.length + '</small></button>' +
