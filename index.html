@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brian Jr portfolio</title>
-<meta name="claude:search" content="A portfolio site for Brian Jr, a software engineer specializing in Android. The first screen is a drawn device that changes with the project picked: a dual-screen handheld, a pair of phones or a TV. Below are his Android launcher and tools, his GTA VI mods for PS5, and two phone apps, on lilac, plum and teal bands.">
+<meta name="claude:search" content="A portfolio site for Brian Jr, a software engineer specializing in Android. The first screen is a drawn device that changes with the project picked: a dual-screen handheld, a pair of phones or a TV. Below are his Android launcher and tools, two iOS apps, and his GTA VI mods for PS5, on lilac, teal and plum bands.">
 <meta name="description" content="Brian Jr builds Android and iOS apps, PS5 mods, and software for the open source community.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -54,7 +54,7 @@ nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-str
 @media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;grid-template-rows:auto 1fr}.stage{grid-column:2;grid-row:1/3}.say{grid-row:1}.pick{grid-row:2;grid-column:1}}
 </style>
 <header class="top"><div class="in">
-<nav aria-label="Main"><a href="#top" id="top">Brian Jr</a><a href="#android">Android</a><a href="#gta">PS5 Mods</a><a href="#apps">Apps</a><a href="https://github.com/BrianJr03">GitHub</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#top" id="top">Brian Jr</a><a href="#android">Android</a><a href="#ios">iOS</a><a href="#gta">PS5 Mods</a><a href="https://github.com/BrianJr03">GitHub</a><a href="#contact">Contact</a></nav>
 <div class="hero">
 <div class="say"><h1>I build Android and iOS apps, PS5 mods, and software for the open source community.</h1>
 <p>I’m Brian Jr, a software engineer with 5 years of experience, specializing in Android. This is what I make on my own time.</p><a class="go" href="mailto:brianwalker0818@gmail.com">Contact me</a></div>
@@ -93,6 +93,20 @@ nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-str
 </div></section>
 
 <style>
+#ios{background:var(--bg)}
+.indy{display:grid;gap:36px;align-items:center}.phones{display:flex;justify-content:center;gap:5%}.phones img{width:42%;max-width:250px;border-radius:22px}.phones img+img{margin-top:12%}
+.kos{margin-top:clamp(40px,6vw,72px);background:var(--hot);color:var(--plum);--soft:#3d2b63;border-radius:20px;padding:clamp(24px,4vw,48px);display:grid;gap:12px;justify-items:start}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}
+@media(min-width:820px){.indy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band" id="ios"><div class="in">
+<div class="lead"><h2>iOS apps</h2></div>
+<div class="indy"><div class="txt"><h3>InIndy</h3><p>A free, ad-free social app for Indianapolis. People post trail runs, pickup games and park picnics; others find one, join it and show up. Posts stay in the neighborhood they belong to, so the feed looks like your part of the city. An iOS release is on the way.</p><p class="tech">Kotlin Multiplatform</p><div class="links"><a class="go" href="https://inindy.co">inindy.co</a><a class="go" href="https://github.com/BrianJr03/InIndyApp">InIndyApp on GitHub</a></div></div>
+<div class="phones"><img src="img/indy-feed.webp" alt="The InIndy feed" loading="lazy"><img src="img/indy-create.webp" alt="Creating a post in InIndy" loading="lazy"></div></div>
+<div class="kos"><h3>Knowledge of Self Trivia!</h3><p>A trivia game for iPhone and iPad about Black history and culture, from music and movies to scholars, activists and inventors. I built the app, and it’s published under Jamaal Nelson’s App Store account.</p><a class="go" href="https://apps.apple.com/us/app/knowledge-of-self-trivia/id6664058405">Knowledge of Self on the App Store</a></div>
+</div></section>
+
+<style>
 #gta{background:#08454a;color:#f2fbfa;--soft:#b9dcdb;--line:#2b6a6e}
 #gta .wide{border-radius:12px;width:100%}
 .mods{display:grid;gap:0 48px;margin-top:clamp(28px,4vw,48px)}
@@ -107,20 +121,6 @@ nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-str
 <div class="mods" id="mods"></div>
 <p class="note">Single player only, for your own console and your own copy of the game. They need a jailbroken PS5. Several build on other people’s open-source work, credited in each repo.</p>
 </div></section>
-
-<style>
-#apps{background:var(--bg)}
-.indy{display:grid;gap:36px;align-items:center}.phones{display:flex;justify-content:center;gap:5%}.phones img{width:42%;max-width:250px;border-radius:22px}.phones img+img{margin-top:12%}
-.kos{margin-top:clamp(40px,6vw,72px);background:var(--hot);color:var(--plum);--soft:#3d2b63;border-radius:20px;padding:clamp(24px,4vw,48px);display:grid;gap:12px;justify-items:start}
-.links{display:flex;flex-wrap:wrap;gap:0 24px}
-@media(min-width:820px){.indy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-</style>
-<section class="band" id="apps"><div class="in">
-<div class="lead"><h2>Phone apps</h2></div>
-<div class="indy"><div class="txt"><h3>InIndy</h3><p>A free, ad-free social app for Indianapolis. People post trail runs, pickup games and park picnics; others find one, join it and show up. Posts stay in the neighborhood they belong to, so the feed looks like your part of the city. In Android beta.</p><p class="tech">Kotlin Multiplatform</p><div class="links"><a class="go" href="https://inindy.co">inindy.co</a><a class="go" href="https://github.com/BrianJr03/InIndyApp">InIndyApp on GitHub</a></div></div>
-<div class="phones"><img src="img/indy-feed.webp" alt="The InIndy feed" loading="lazy"><img src="img/indy-create.webp" alt="Creating a post in InIndy" loading="lazy"></div></div>
-<div class="kos"><h3>Knowledge of Self Trivia!</h3><p>A trivia game for iPhone and iPad about Black history and culture, from music and movies to scholars, activists and inventors. I built the app, and it’s published under Jamaal Nelson’s App Store account.</p><a class="go" href="https://apps.apple.com/us/app/knowledge-of-self-trivia/id6664058405">Knowledge of Self on the App Store</a></div>
-</div></section>
 </main>
 
 <style>footer{background:var(--plum);color:#f3edff}footer .in{display:grid;gap:12px;justify-items:start}footer p{color:#cdbff0}.mail{font-size:clamp(20px,5.2vw,28px);color:var(--hot)}</style>
@@ -133,11 +133,11 @@ const apps=[
 ['jarn','Jarngreipr','A controller-first home screen: your games on top, everything you can do with them below.'],
 ['tcp','Command Panel','A control panel for the bottom screen, with a Theme Studio for restyling it.'],
 ['gtc','Grand Theft Companion','GTA on the top screen, its live stats and radio on the bottom.'],
+['tsm','Script Manager','Start, stop and read root scripts while watching memory in real time.'],
+['face','FaceShip','A mod launcher with the showcase on top and the loadout below.'],
 ['indy','InIndy','A social app for Indianapolis: find something going on nearby, or post your own.','phone'],
 ['kos','Knowledge of Self','An iPhone trivia game about Black history and culture.','kos'],
-['mm','GTA 6 Mod Manager','Pick your PS5 mods on the TV, press Start, and it loads them in the right order.','tv'],
-['tsm','Script Manager','Start, stop and read root scripts while watching memory in real time.'],
-['face','FaceShip','A mod launcher with the showcase on top and the loadout below.']];
+['mm','GTA 6 Mod Manager','Pick your PS5 mods on the TV, press Start, and it loads them in the right order.','tv']];
 $('tabs').innerHTML=apps.map((a,i)=>`<button type="button" id="tab-${a[0]}" aria-pressed="${!i}">${a[1]}</button>`).join('');
 let now=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=true;
 const calm=!playing;
