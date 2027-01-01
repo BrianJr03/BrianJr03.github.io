@@ -1,395 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" >
-        <title>Brian Jr's Portfolio</title>
-        <link rel="icon" href="img/icons/favicon_io/favicon.ico">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
-        <link rel="stylesheet" type="text/css" href="css/superslides.css">
-        <link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous"/>
-        <script src="https://kit.fontawesome.com/70b80b1c4a.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" type="text/css" href="css/styles.css">
-    </head>
-    <body>
-        <div class="loader">
-            <div class="inner"></div>
-        </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brian Jr portfolio</title>
+<meta name="claude:search" content="A developer portfolio site for Brian Jr, an Android developer. The first screen is a drawn device that changes with the project picked: a dual-screen handheld, a pair of phones or a TV. Below are his Android launcher and tools, his GTA VI mods for PS5, and two phone apps, on lilac, plum and teal bands.">
+<meta name="description" content="Brian Jr builds Android and iOS apps, PS5 mods, and software for the open source community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b8a5ff,#2b1a52);--ink:light-dark(#1c0f33,#f3edff);--soft:light-dark(#3d2b63,#cdbff0);--page:light-dark(#fff,#170c29);--line:light-dark(#d9cff5,#43306b);--hot:#ffe04a;--plum:#1c0f33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:115%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(32px,4.2vw,46px)}h3{font-size:clamp(23px,2.6vw,30px)}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.tech{font-size:15px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-        <div class="overlay"></div>
+<style>
+.top{background:var(--bg);padding:0 max(5vw,16px) clamp(40px,6vw,80px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:12px 0}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-stretch:115%;font-size:19px;margin-right:auto}
+.hero{display:grid;gap:28px;padding-top:12px}
+.say{display:grid;gap:16px;align-content:end}.say p{font-size:18px;color:var(--soft)}
+.pick{align-content:start;display:grid;gap:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 16px/1 Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--hot);color:var(--plum);border-color:var(--plum)}
+#line{min-height:3.1em}@media(max-width:480px){#line{min-height:4.65em}}
+.tabs #auto{border-style:dashed}
+.stage{display:grid;place-items:center;width:100%;max-width:680px;margin:auto}.stage>*{grid-area:1/1}.stage>.off{visibility:hidden}
+.duo{display:flex;gap:6%;justify-content:center;width:100%}.duo img{width:38%;padding:1.3%;background:linear-gradient(#37304a,#231c35);border:1px solid #574d70;border-radius:clamp(20px,5vw,36px);box-shadow:0 22px 30px #1c0f3355}.duo img+img{margin-top:9%}
+.tv{width:100%;display:grid;justify-items:center}.tv img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#062f33;border:10px solid #1a1426;border-bottom-width:18px;border-radius:12px;box-shadow:0 22px 30px #1c0f3355}.tv i{display:block;width:14%;height:clamp(18px,4vw,36px);background:#1a1426}.tv i+i{width:46%;height:10px;border-radius:8px 8px 2px 2px;background:#37304a}
+.thor{width:100%;filter:drop-shadow(0 22px 22px #1c0f3355)}
+.lid,.base{background:linear-gradient(#37304a,#231c35);border:1px solid #574d70}
+.lid{border-radius:26px 26px 8px 8px;padding:3.2% 7% 3.4%;width:100%}
+.hinge{height:12px;margin:0 9%;background:linear-gradient(#15101f,#4a4260 45%,#15101f)}
+.base{border-radius:8px 8px 34px 34px;display:grid;grid-template-columns:1fr 2.15fr 1fr;align-items:center;padding:3% 1.5% 4%}
+.lid img,.base img{width:100%;object-fit:cover;border-radius:6px;background:#000}
+.lid img{aspect-ratio:16/9}.base img{aspect-ratio:1240/1080}
+.pad{display:grid;justify-items:center;gap:16%;height:100%;align-content:center}.pad svg{width:72%;display:block}
+@media(max-width:480px){nav{gap:0 16px}nav a:last-child{display:none}}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;grid-template-rows:1fr 1fr}.stage{grid-column:2;grid-row:1/3}.say{grid-row:1}.pick{grid-row:2;grid-column:1}}
+</style>
+<header class="top"><div class="in">
+<nav aria-label="Main"><a href="#top" id="top">Brian Jr</a><a href="#android">Android</a><a href="#gta">PS5 Mods</a><a href="#apps">Apps</a><a href="https://github.com/BrianJr03">GitHub</a></nav>
+<div class="hero">
+<div class="say"><h1>I build Android and iOS apps, PS5 mods, and software for the open source community.</h1>
+<p>I’m Brian Jr, an Android developer with 5 years of experience. This is what I make on my own time.</p></div>
+<div class="stage" id="stage"><div class="thor" id="v-thor">
+<div class="lid"><img id="s1" src="img/jarn-top.webp" width="1100" height="619" alt="Jarngreipr game library on the top screen"></div>
+<div class="hinge"></div>
+<div class="base">
+<div class="pad" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#15101f"/><circle cx="50" cy="47" r="32" fill="#4a4260"/><circle cx="50" cy="45" r="23" fill="#352d49"/></svg><svg viewBox="0 0 100 100"><path d="M36 8h28v28h28v28H64v28H36V64H8V36h28z" fill="#15101f"/><path d="M38 8h24v26h-24zM8 38h26v22H8zM66 38h26v22H66zM38 64h24v24H38z" fill="#4a4260"/></svg></div>
+<img id="s2" src="img/jarn-bottom.webp" width="720" height="627" alt="Jarngreipr control deck on the bottom screen">
+<div class="pad" aria-hidden="true"><svg viewBox="0 0 100 100" font-family="Archivo,sans-serif" font-weight="700" font-size="17" text-anchor="middle"><g fill="#15101f"><circle cx="50" cy="19" r="18"/><circle cx="19" cy="50" r="18"/><circle cx="81" cy="50" r="18"/><circle cx="50" cy="81" r="18"/></g><g fill="#4a4260"><circle cx="50" cy="17" r="15"/><circle cx="19" cy="48" r="15"/><circle cx="81" cy="48" r="15"/><circle cx="50" cy="79" r="15"/></g><g fill="#f3edff"><text x="50" y="23">X</text><text x="19" y="54">Y</text><text x="81" y="54">A</text><text x="50" y="85">B</text></g></svg><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#15101f"/><circle cx="50" cy="47" r="32" fill="#4a4260"/><circle cx="50" cy="45" r="23" fill="#352d49"/></svg></div>
+</div></div>
+<div class="duo off" id="v-kos"><img src="img/kos-home.webp" alt="Knowledge of Self Trivia on an iPhone, History category"><img src="img/kos-question.webp" alt="A trivia question in Knowledge of Self"></div>
+<div class="duo off" id="v-phone"><img src="img/indy-feed.webp" width="500" height="1197" alt="The InIndy feed on a phone"><img src="img/indy-create.webp" width="500" height="1197" alt="Creating an InIndy post on a phone"></div>
+<div class="tv off" id="v-tv"><img src="img/gta-manager.webp" width="1540" height="700" alt="GTA 6 Mod Manager open on a TV"><i></i><i></i></div>
+</div>
+<div class="pick"><div class="tabs" id="tabs" role="group" aria-label="Show a project in the picture"></div><p id="line">A controller-first home screen: your games on top, everything you can do with them below.</p></div>
+</div></div></header>
 
-        <div id="slides">
-            <div class="slides-container">
-                
-                <img src="img/portfolio/apfp_app_pics/apfp_app_1_hand.jpg" alt="Apfp App Welcome Screen">
-                <img src="img/portfolio/apfp_app_pics/apfp_laptop_direct.jpg" alt="Apfp App Welcome on Laptop">
-                <img src="img/portfolio/nice_bg.jpg" alt="Android and Flutter">
-            </div>
-        </div>
+<style>
+.lead{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,56px)}.lead p{color:var(--soft)}
+.row{display:grid;gap:24px;padding:clamp(28px,4vw,48px) 0;border-top:2px solid var(--line)}
+.txt{display:grid;gap:12px;align-content:center;justify-items:start}
+.shot{border-radius:12px;width:100%;background:#000}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.looks img{border-radius:8px}
+@media(min-width:820px){.row{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}.row:nth-child(odd) .txt{order:2}}
+@media(max-width:560px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<section class="band" id="android"><div class="in">
+<div class="lead"><h2>Android on a dual-screen handheld</h2><p>The AYN Thor is a game handheld with a second display under the first. These five projects are built to use both.</p></div>
+<div class="row"><div class="txt"><h3>Jarngreipr</h3><p>A launcher that replaces the Android home screen. The library sits on the top screen and its controls on the bottom, all usable from the gamepad. It has an on-device layout editor, can import themes from the ES-DE frontend, and runs on any Android 13+ device, with one screen or two.</p><p class="tech">Kotlin, Jetpack Compose, Hilt, Room</p><a class="go" href="https://github.com/BrianJr03/Jarngreipr">Jarngreipr on GitHub</a></div><img class="shot" src="img/jarn-canvas.webp" alt="Jarngreipr on both screens of the handheld, with system tiles on top and a canvas of widgets and apps below" loading="lazy"></div>
+<div class="row"><div class="txt"><h3>Thor Command Panel</h3><p>An installable replacement for the handheld’s built-in control panel: screen modes, brightness, quick settings and live hardware readings. It ships 17 looks, and a Theme Studio lets people design and share their own without writing code.</p><p class="tech">Kotlin, Jetpack Compose</p><a class="go" href="https://github.com/BrianJr03/command-panel">command-panel on GitHub</a></div><div class="looks" id="looks"></div></div>
+<div class="row"><div class="txt"><h3>Grand Theft Companion</h3><p>A live second-screen display for GTA IV and V. A C++ plugin reads the game’s state from inside its process and sends it over a local connection to an Android app, which shows the map, radio, health and a weapon wheel you can tap.</p><p class="tech">Kotlin, Jetpack Compose, C++</p><a class="go" href="https://github.com/BrianJr03/GrandTheftCompanion">GrandTheftCompanion on GitHub</a></div><img class="shot" src="img/gtc-wheel.webp" alt="The weapon wheel on the bottom screen" loading="lazy"></div>
+<div class="row"><div class="txt"><h3>Thor Script Manager</h3><p>Installs, runs and explains root shell scripts. It keeps several versions side by side, shows which one is running, and lets you read what the code does before you trust it with your device.</p><p class="tech">Kotlin, Jetpack Compose</p><a class="go" href="https://github.com/BrianJr03/thor-script-manager">thor-script-manager on GitHub</a></div><img class="shot" src="img/tsm-code.webp" alt="The code view of Thor Script Manager" loading="lazy"></div>
+<div class="row"><div class="txt"><h3>FaceShip for Android</h3><p>An Android port of the open-source FaceShip project, with a mod launcher, custom Vulkan drivers and fixes for Qualcomm graphics chips. FaceShip now ships its own Android app, so I’m bringing this fork’s features over as pull requests.</p><p class="tech">Kotlin, Jetpack Compose, Rust, Vulkan</p><a class="go" href="https://github.com/BrianJr03/FaceShip-Android">FaceShip-Android on GitHub</a></div><img class="shot" src="img/face-discover.webp" alt="Browsing mods in the FaceShip Android launcher" loading="lazy"></div>
+</div></section>
 
-        <nav id="navigation" class="navbar navbar-expand-lg">
-            <a class="navbar-brand" href="#">Welcome</a>
-            <!-- <button class="navbar-toggler hidden" type="button" data-toggle="navbar-collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button> -->
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                <li class="nav-item active">
-                    <a class="nav-link" href="#about">About<span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#skills">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#stats">Stats</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact Me</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#portfolio">Portfolio</a>
-                </li>
-                </ul>
-            </div>
-        </nav>
+<style>
+#gta{background:#08454a;color:#f2fbfa;--soft:#b9dcdb;--line:#2b6a6e}
+#gta .wide{border-radius:12px;width:100%}
+.mods{display:grid;gap:0 48px;margin-top:clamp(28px,4vw,48px)}
+.mods a{display:grid;gap:4px;padding:20px 0;border-top:2px solid var(--line);text-decoration:none;align-content:start}
+.mods b{font-size:20px;font-stretch:112%;color:#ff9385}.mods a:hover b{text-decoration:underline}
+.note{margin-top:28px;font-size:15px;color:var(--soft)}
+@media(min-width:720px){.mods a:last-child{grid-column:1/-1}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="gta"><div class="in">
+<div class="lead"><h2>PS5 mods and tools</h2><p>Small programs for GTA 6 that run on the console itself, mostly in C and C++. The mod manager ties them together: pick your mods on the TV, and it starts each one in an order that lets them work side by side.</p><a class="go" href="https://github.com/BrianJr03/gta6-mod-manager-ps5">gta6-mod-manager-ps5 on GitHub</a></div>
+<img class="wide" src="img/gta-manager.webp" alt="The GTA 6 Mod Manager control page, with a switch for each mod" loading="lazy">
+<div class="mods" id="mods"></div>
+<p class="note">Single player only, for your own console and your own copy of the game. They need a jailbroken PS5. Several build on other people’s open-source work, credited in each repo.</p>
+</div></section>
 
-        <div id="about" class="aboutMeSection section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-5">
-                        <img class="aboutImage" src="img/me.jpg">
-                    </div>
-                    <div class="col-md-7"> 
-                        <h4>My name is Brian Walker</h4>
-                        <p class="aboutMeParagraph">
-                            I am a passionate programmer and always eager to learn. 
-                            Currently, my focus is Android app development. I also enjoy building apps using Flutter.
-                            No matter what the technology, I am always excited to continue learning.
-                        </p>
-                        <p class="aboutMeParagraph">
-                            Aside from programming, other hobbies include: gaming, basketball, and skateboarding.
-                            Relaxing with my cat, Reese, is also a fun time. She's made me appreciate the little things in life.
-                            Lastly, I'm a big advocate for self-reflection, as it allows us to put things into perspective. 
-                            Self-reflection is how we grow, and makes the journey that is life, even more special.
-                        </p>
-                    </div>
-                </div>
-            </div>  
-        </div>
+<style>
+#apps{background:var(--bg)}
+.indy{display:grid;gap:36px;align-items:center}.phones{display:flex;justify-content:center;gap:5%}.phones img{width:42%;max-width:250px;border-radius:22px}.phones img+img{margin-top:12%}
+.kos{margin-top:clamp(40px,6vw,72px);background:var(--hot);color:var(--plum);--soft:#3d2b63;border-radius:20px;padding:clamp(24px,4vw,48px);display:grid;gap:12px;justify-items:start}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}
+@media(min-width:820px){.indy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band" id="apps"><div class="in">
+<div class="lead"><h2>Phone apps</h2></div>
+<div class="indy"><div class="txt"><h3>InIndy</h3><p>A free, ad-free social app for Indianapolis. People post trail runs, pickup games and park picnics; others find one, join it and show up. Posts stay in the neighborhood they belong to, so the feed looks like your part of the city. In Android beta.</p><p class="tech">Kotlin Multiplatform</p><div class="links"><a class="go" href="https://inindy.co">inindy.co</a><a class="go" href="https://github.com/BrianJr03/InIndyApp">InIndyApp on GitHub</a></div></div>
+<div class="phones"><img src="img/indy-feed.webp" alt="The InIndy feed" loading="lazy"><img src="img/indy-create.webp" alt="Creating a post in InIndy" loading="lazy"></div></div>
+<div class="kos"><h3>Knowledge of Self Trivia!</h3><p>A trivia game for iPhone and iPad about Black history and culture, from music and movies to scholars, activists and inventors. I built the app, and it’s published under Jamaal Nelson’s App Store account.</p><a class="go" href="https://apps.apple.com/us/app/knowledge-of-self-trivia/id6664058405">Knowledge of Self on the App Store</a></div>
+</div></section>
+</main>
 
-        <div id="skills" class="skillsSection section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <h2 class="skillHeader">TECHNICAL SKILLS</h2>
-                    </div>
-                    <div class="owl-carousel owl-theme">
-                        <div class="skill">
-                            <i class="material-icons skillIcon" style="font-size:80px;">flutter_dash</i>
-                            <h4 class="skillTitle">Flutter & Dart</h4>
-                            <p>Used to build myAPFP app</p>
-                            <a href="https://github.com/BrianJr03/apfp_app" target="_blank"> <i class="fa-brands fa-github"></i></a>
-                        </div>
-                        <div class="skill">
-                            <i class="fa-brands fa-android skillIcon" style="font-size:85px;"></i>
-                            <h4 class="skillTitle">Kotlin & Android</h4>
-                            <p>Used to build myShop</p>
-                            <a href="https://github.com/BrianJr03/myShop" target="_blank"> <i class="fa-brands fa-github"></i></a>
-                        </div>
-                        <div class="skill">
-                            <i class="fa-brands fa-java skillIcon" style="font-size:85px;"></i>
-                            <h4 class="skillTitle">Java & JavaFX</h4>
-                            <p>Used to build Cardinal Couriers app</p>
-                            <a href="https://github.com/BrianJr03/cardinal-couriers" target="_blank"> <i class="fa-brands fa-github"></i></a>
-                        </div>
-                        <div class="skill">
-                            <i class="fa-brands fa-python skillIcon" style="font-size:85px;"></i>
-                            <h4 class="skillTitle">Python</h4>
-                            <p>Used to build a database backend</a></p>
-                            <a href="https://github.com/BrianJr03/database_final" target="_blank"> <i class="fa-brands fa-github"></i></a>
-                        </div>
-                        <div class="skill">
-                            <span>
-                                <i class="fa-brands fa-html5 skillIcon" style="font-size:85px;"></i>
-                                <i class="fa-brands fa-css3-alt skillIcon" style="font-size:85px;"></i>
-                                <i class="fa-brands fa-js-square skillIcon" style="font-size:85px;"></i>
-                            </span>
-                            <h4 class="skillTitle">HTML, CSS, & JS</h4>
-                            <p>Used to build this webpage</p>
-                            <a href="https://github.com/BrianJr03/BrianJr03.github.io" target="_blank"> <i class="fa-brands fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>  
-        </div>
+<style>footer{background:var(--plum);color:#f3edff}footer .in{display:grid;gap:12px;justify-items:start}footer p{color:#cdbff0}</style>
+<footer class="band"><div class="in"><h2>See the rest on GitHub</h2><p>Nearly every project here has its own repo, and there are older ones there too.</p><a class="go" href="https://github.com/BrianJr03">github.com/BrianJr03</a></div></footer>
 
-        <div id="stats" class="statsSection section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="squareItem">
-                            <div class="squareInnerContainer">
-                                <div class="squareIcon">
-                                    <i class="fa fa-clock fa-beat"></i>
-                                </div>
-                                <div class="squareContent">
-                                    <h2 class="statsNum">3</h2>
-                                    <h3>Years Experience</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="squareItem">
-                            <div class="squareInnerContainer">
-                                <div class="squareIcon">
-                                    <i class="fa-solid fa-medal fa-beat"></i>
-                                </div>
-                                <div class="squareContent">
-                                    <h2 class="statsNum">3x</h2>
-                                    <h3>Deans List</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="squareItem">
-                            <div class="squareInnerContainer">
-                                <div class="squareIcon">
-                                    <i class="fa-solid fa-mobile-screen-button fa-beat"></i>
-                                </div>
-                                <div class="squareContent">
-                                    <h2 class="statsNum">9</h2>
-                                    <h3>Projects Built</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="squareItem">
-                            <div class="squareInnerContainer">
-                                <div class="squareIcon">
-                                    <i class="fa-brands fa-google-play fa-beat"></i>
-                                </div>
-                                <div class="squareContent">
-                                    <h2 class="statsNum">1</h2>
-                                    <h3>Published App</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>  
-        </div>
-
-        <div id="contact" class="contactSection section">
-            <div class="col-md-12 text-center">
-                <p class="subHeading">Wish to get into contact?</p>
-                <h2>I'd love to hear from you!</h2>
-                <a href="mailTo:thaballa79@gmail.com" class="contactButton">CONTACT ME</a>
-            </div>
-        </div>
-
-        <div class="titleMessage">
-            <div class="heading">
-                <p class="main">Brian Walker</p>
-                <p class="sub typed"></p>
-            </div>
-        </div>
-
-        <div id="portfolio" class="portfolioSection section">
-            <div class="container">
-                <div class="row">
-                   <div class="heading">
-                       <h2>PORTFOLIO</h2>
-                   </div>
-                   <div class="filter">
-                       <ul id="filters">
-                           <li><a href="#" data-filter="*" class="current">ALL</a></li>
-                           <li><a href="#" data-filter=".projects">Projects</a></li>
-                           <li><a href="#" data-filter=".me">ME</a></li>
-                       </ul>
-                   </div>
-                   <div class="itemsContainer">
-                      <ul class="items">
-
-                          <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                              <div class="item">
-                                  <img src="img/portfolio/apfp_app_pics/thumbnails/apfp_app_2_hands.jpg">
-                                  <div class="icons">
-                                      <a href="img/portfolio/apfp_app_pics/apfp_app_2_hands.jpg" title="View Image" class="openButton" data-fancybox data-caption="myAPFP Welcome Screen">
-                                         <i class="fa fa-search"></i> 
-                                      </a>
-                                      <a href="https://github.com/BrianJr03/apfp_app" target="_blank" title="View Source Code" class="projectLink">
-                                        <i class="fa fa-link"></i> 
-                                     </a>
-                                  </div>
-                                  <div class="imageOverlay"></div>
-                              </div>
-                          </li>
-
-                          <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/apfp_app_pics/thumbnails/apfp_laptop_direct.jpg">
-                                <div class="icons">
-                                    <a href="img/portfolio/apfp_app_pics/apfp_laptop_direct.jpg" title="View Image" class="openButton" data-fancybox data-caption="myAPFP Welcome Screen">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/apfp_app" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        
-                        <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/apfp_app_pics/thumbnails/apfp_home_ss.jpg">
-                                <div class="icons">
-                                    <a href="img/portfolio/apfp_app_pics/apfp_home_ss.jpg" title="View Image" class="openButton" data-fancybox data-caption="myAPFP Home Screen">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/apfp_app" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-                        
-                        <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/cc_pics/thumbnails/cc_login.png">
-                                <div class="icons">
-                                    <a href="img/portfolio/cc_pics/cc_login.png" title="View Image" class="openButton" data-fancybox data-caption="Cardinal Couriers - Login Screen">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/cardinal-couriers" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-
-                        <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/cc_pics/thumbnails/cc_item_selection.png">
-                                <div class="icons">
-                                    <a href="img/portfolio/cc_pics/cc_item_selection.png" title="View Image" class="openButton" data-fancybox data-caption="Cardinal Couriers - Item Selection Screen">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/cardinal-couriers" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        <li onclick="" class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/cc_pics/thumbnails/cc_post_order.png">
-                                <div class="icons">
-                                    <a href="img/portfolio/cc_pics/cc_post_order.png" title="View Image" class="openButton" data-fancybox data-caption="Cardinal Couriers - Post-Order Screen">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/cardinal-couriers" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        <li class="me col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/apfp_app_pics/thumbnails/Brian Walker 2.jpg">
-                                <div class="icons">
-                                    <a href="img/portfolio/apfp_app_pics/Brian Walker 2.jpg" title="View Image" class="openButton" data-fancybox data-caption="Me">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://www.linkedin.com/in/brianjr03/" target="_blank" title="Visit my LinkedIn page" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        <li class="me col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/apfp_app_pics/thumbnails/group_pic_still.jpg">
-                                <div class="icons">
-                                    <a href="img/portfolio/apfp_app_pics/group_pic_still.jpg" title="View Image" class="openButton" data-fancybox data-caption="The group who built Cardinal Couriers and myAPFP">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://www.linkedin.com/posts/ball-state-computer-science_agile-communication-scrum-activity-6907725081381085184-9GSw?utm_source=linkedin_share&utm_medium=member_desktop_web" target="_blank" title="View LinkedIn article" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        <li class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/rollerball_pics/roller_ball_app.jpg">
-                                <div class="icons">
-                                    <a href="vid/rollerball_vids/rollerball_app.mp4" title="View Video" class="openButton" data-fancybox data-caption="Rollerball Android game">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/MyWeatherAlert" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                        <li class="projects col-xs-6 col-sm-4 col-md-3 col-lg-3">
-                            <div class="item">
-                                <img src="img/portfolio/weather_alert_pics/weather_alert_app.jpg">
-                                <div class="icons">
-                                    <a href="vid/weather_alert_vids/weather_alert_app.mp4" title="View Video" class="openButton" data-fancybox data-caption="Weather Alert Android app">
-                                       <i class="fa fa-search"></i> 
-                                    </a>
-                                    <a href="https://github.com/BrianJr03/MyWeatherAlert" target="_blank" title="View Source Code" class="projectLink">
-                                      <i class="fa fa-link"></i> 
-                                   </a>
-                                </div>
-                                <div class="imageOverlay"></div>
-                            </div>
-                        </li>
-
-                      </ul> 
-                   </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="copyRightSection">
-            <div class="col-md-12 text-center">
-                <p>&copy; Copyright Brian Walker 2022</p>
-            </div>
-        </div>
-
-        <script src="js/jquery.superslides.min.js"></script>
-        <script src="js/jquery.easypiechart.min.js"></script>
-        <script src="js/owl.carousel.min.js"></script>
-        <script src="js/typed.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.6.0/umd/popper.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
-        <script src="https://unpkg.com/isotope-layout@3.0.6/dist/isotope.pkgd.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
-        <script src="js/script.js"></script>
-    </body>
+<script>
+{
+const $=i=>document.getElementById(i);
+const apps=[
+['jarn','Jarngreipr','A controller-first home screen: your games on top, everything you can do with them below.'],
+['tcp','Command Panel','A control panel for the bottom screen, with a Theme Studio for restyling it.'],
+['gtc','Grand Theft Companion','GTA on the top screen, its live stats and radio on the bottom.'],
+['indy','InIndy','A social app for Indianapolis: find something going on nearby, or post your own.','phone'],
+['kos','Knowledge of Self','An iPhone trivia game about Black history and culture.','kos'],
+['mm','GTA 6 Mod Manager','Pick your PS5 mods on the TV, press Start, and it loads them in the right order.','tv'],
+['tsm','Script Manager','Start, stop and read root scripts while watching memory in real time.'],
+['face','FaceShip','A mod launcher with the showcase on top and the loadout below.']];
+$('tabs').innerHTML=apps.map((a,i)=>`<button type="button" id="tab-${a[0]}" aria-pressed="${!i}">${a[1]}</button>`).join('');
+let now=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=true;
+const calm=!playing;
+function show(i){
+  now=i;const [k,n,t,v='thor']=apps[i];
+  for(const x of ['thor','phone','kos','tv'])$('v-'+x).classList.toggle('off',x!==v);
+  if(v==='thor'){$('s1').src=`img/${k}-top.webp`;$('s2').src=`img/${k}-bottom.webp`;$('s1').alt=n+' on the top screen';$('s2').alt=n+' on the bottom screen'}
+  $('line').textContent=t;
+  apps.forEach(a=>$('tab-'+a[0]).setAttribute('aria-pressed',a[0]===k));
+  if(!calm)$('stage').animate([{opacity:.25},{opacity:1}],{duration:350,easing:'ease-out'});
+}
+function setPlay(p){playing=p;$('auto').textContent=p?'Pause':'Play all'}
+// Picking a project stops the rotation so it stays on screen; the button restarts it.
+apps.forEach((a,i)=>$('tab-'+a[0]).onclick=()=>{setPlay(false);show(i)});
+$('tabs').insertAdjacentHTML('beforeend','<button type="button" id="auto"></button>');
+setPlay(playing);
+$('auto').onclick=()=>{setPlay(!playing);if(playing)show((now+1)%apps.length)};
+// Wait while the mouse is over the picture, the picture is off screen, or the tab is hidden.
+$('stage').onmouseenter=()=>held=true;$('stage').onmouseleave=()=>held=false;
+new IntersectionObserver(e=>seen=e[e.length-1].isIntersecting,{threshold:.3}).observe($('stage'));
+let ticks=0,last=0;
+setInterval(()=>{if(last!==now){last=now;ticks=0}if(playing&&!held&&seen&&!document.hidden&&++ticks>=5){ticks=0;show((now+1)%apps.length);last=now}},1000);
+// Load the other screens early so nothing flashes when they change.
+addEventListener('load',()=>apps.filter(a=>!a[3]).forEach(a=>['top','bottom'].forEach(x=>{new Image().src=`img/${a[0]}-${x}.webp`})));
+$('looks').innerHTML=['tactical-hud','cartridge','cockpit','comic-panel','y2k-chrome','jelly','terminal','sticker-book'].map(l=>`<img src="img/look-${l}.webp" alt="${l.replace('-',' ')} look" loading="lazy">`).join('');
+$('mods').innerHTML=[
+['gta6-mission-replay-ps5','GTA Replay','Play finished missions again, then get your story progress back. It has an in-game menu and a page for your phone.'],
+['gta-sliders','GTA Sliders','Change Lucia’s and Jason’s builds from a web page and see it in the game right away.'],
+['gta-shortcuts','GTA Shortcuts','Hold L1 to see the button combos for your mods.'],
+['gta6-save-names-ps5','Save Names','Give your manual saves your own names, from your phone.'],
+['gta6-vimodloader-setup-ps5','VIModLoader setup','A Python script that downloads a mod loader and its mods and copies them to the console.']
+].map(m=>`<a href="https://github.com/BrianJr03/${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></a>`).join('');
+}
+</script>
+</body>
 </html>
