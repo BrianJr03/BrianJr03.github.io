@@ -5,7 +5,7 @@
   --ink:#f3f3f1;--muted:#a9adb5;--ring:#ffd23f;
   --accent:#ff6a33;--on-accent:#000;
   --contour:#121417;--asphalt:#2b2e35;--dash:#ffd23f;--plate-ink:#f4f6ee;
-  --deck:#8f7fd1;--helmet:#f3f3f1;--led:#5ce1e6;--beam-o:.45;
+  --deck:#8f7fd1;--led:#5ce1e6;--beam-o:.45;
   --frame:#1a1c20;--shade:rgba(0,0,0,.7);--mark:#4a4212;
 }
 [data-theme=light]{
@@ -14,7 +14,7 @@
   --ink:#171b15;--muted:#4a5146;--ring:#171b15;
   --accent:#ff5a1f;--on-accent:#171b15;
   --contour:#dbe3c8;--asphalt:#2e3138;--dash:#ffd23f;--plate-ink:#f4f6ee;
-  --deck:#3a2f5b;--helmet:#171b15;--led:#00a6b8;--beam-o:0;
+  --deck:#3a2f5b;--led:#00a6b8;--beam-o:0;
   --frame:#1d1f25;--shade:rgba(40,60,20,.18);--mark:#fff1a8;
 }
 [data-theme=blue]{
@@ -23,7 +23,7 @@
   --ink:#ecf1ff;--muted:#b0bde2;--ring:#ffc861;
   --accent:#ffb347;--on-accent:#0b1633;
   --contour:#102049;--asphalt:#243a73;--dash:#ffd166;--plate-ink:#ecf1ff;
-  --deck:#9d8cff;--helmet:#ecf1ff;--led:#7fd3ff;--beam-o:.4;
+  --deck:#9d8cff;--led:#7fd3ff;--beam-o:.4;
   --frame:#081029;--shade:rgba(0,4,20,.6);--mark:#4a3d12;
 }
 :root{
@@ -112,7 +112,7 @@ a.pin{cursor:pointer}
 .wp.l .pin{right:calc(var(--lane) / -2 - 17px)}
 .wp.r .pin{left:calc(var(--lane) / -2 - 17px)}
 @media (max-width:759px){
-  .T{--lane:46px}
+  .T{--lane:64px}
   .wp.l,.wp.r{margin-left:var(--lane);width:calc(100% - var(--lane))}
   .wp.l .pin,.wp.r .pin{right:auto;left:calc(var(--lane) / -2 - 17px)}
 }
@@ -153,15 +153,20 @@ a.pin{cursor:pointer}
 /* Rider */
 #rider .beam{fill:url(#beam-g);opacity:var(--beam-o)}
 #rider .deck{fill:var(--deck)}
-#rider .wheel{fill:#15171b}
-#rider .batt{fill:#15171b}
-#rider .hood{fill:var(--accent)}
-#rider .helm{fill:var(--helmet)}
+#rider .grip{fill:#1d1f24}
+#rider .logo{fill:var(--accent)}
+#rider .wheels rect{fill:#2a2d33}
+#rider .tread rect{fill:#8a909c}
+#rider .truck rect{fill:#b9bec8}
+#rider .motor{fill:var(--accent)}
 #rider .glow{fill:var(--led);opacity:.3}
-#rider .board,#rider .person{transform-box:fill-box;transform-origin:center;transition:transform 480ms cubic-bezier(.3,1.6,.5,1)}
+#rider .tread{transition:opacity 200ms}
+#rider.fast .tread{opacity:.35}
+#rider .speed rect{fill:var(--dash);opacity:0;transition:opacity 200ms}
+#rider.fast .speed rect{opacity:.8}
+#rider .board{transform-box:fill-box;transform-origin:center;transition:transform 480ms cubic-bezier(.3,1.6,.5,1)}
 #rider.done .board{transform:rotate(-35deg) scale(.92)}
-#rider.done .person{transform:translate(6px,-30px)}
-@media (prefers-reduced-motion:reduce){#rider .board,#rider .person{transition:none}#rider.done .board,#rider.done .person{transform:none}}
+@media (prefers-reduced-motion:reduce){#rider .board{transition:none}#rider.done .board{transform:none}#rider .speed{display:none}#rider.fast .tread{opacity:1}}
 /* Stop bar below 1400px, dot rail above */
 .remote{position:fixed;z-index:30;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--ink);padding:0 var(--s2) env(safe-area-inset-bottom);box-shadow:0 -10px 30px -20px var(--shade)}
 .remote ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:720px;position:relative}

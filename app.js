@@ -83,10 +83,13 @@ function renderTrail() {
   h += '<div class="T" id="trail-root">';
   h += '<svg class="route" id="route" aria-hidden="true" focusable="false"><defs><linearGradient id="beam-g"><stop offset="0" stop-color="var(--dash)" stop-opacity=".9"/><stop offset="1" stop-color="var(--dash)" stop-opacity="0"/></linearGradient></defs>' +
     '<path class="edge" id="r-edge"/><path class="asphalt" id="r-asphalt"/><path class="center" id="r-center"/><path class="ridden" id="r-ridden"/>' +
-    '<g id="rider" style="display:none"><g id="rider-body"><path class="beam" d="M24 -3 L66 -18 Q72 0 66 18 L24 3 Z"/>' +
-    '<g class="board"><ellipse class="glow" cx="0" cy="0" rx="30" ry="14"/><rect class="deck" x="-26" y="-9" width="52" height="18" rx="9"/><rect class="batt" x="-12" y="-6" width="24" height="12" rx="2" opacity=".55"/>' +
-    '<rect class="wheel" x="-22" y="-13" width="9" height="5" rx="2"/><rect class="wheel" x="13" y="-13" width="9" height="5" rx="2"/><rect class="wheel" x="-22" y="8" width="9" height="5" rx="2"/><rect class="wheel" x="13" y="8" width="9" height="5" rx="2"/></g>' +
-    '<g class="person"><ellipse class="hood" cx="0" cy="0" rx="15" ry="7"/><circle class="helm" cx="2" cy="0" r="6.5"/></g></g></g></svg>';
+    '<g id="rider" style="display:none"><g id="rider-body"><path class="beam" d="M38 -3 L80 -18 Q86 0 80 18 L38 3 Z"/>' +
+    '<g class="board"><clipPath id="wclip"><rect x="-30" y="-15" width="12" height="7" rx="2.5"/><rect x="18" y="-15" width="12" height="7" rx="2.5"/><rect x="-30" y="8" width="12" height="7" rx="2.5"/><rect x="18" y="8" width="12" height="7" rx="2.5"/></clipPath><ellipse class="glow" cx="0" cy="0" rx="40" ry="12"/>' +
+    '<g class="speed"><rect x="-58" y="-11" width="14" height="1.6" rx=".8"/><rect x="-64" y="-.8" width="18" height="1.6" rx=".8"/><rect x="-58" y="9.4" width="14" height="1.6" rx=".8"/></g>' +
+    '<g class="truck"><rect x="-25.5" y="-9" width="3" height="18" rx="1"/><rect x="22.5" y="-9" width="3" height="18" rx="1"/></g>' +
+    '<g class="wheels"><rect x="-30" y="-15" width="12" height="7" rx="2.5"/><rect x="18" y="-15" width="12" height="7" rx="2.5"/><rect x="-30" y="8" width="12" height="7" rx="2.5"/><rect x="18" y="8" width="12" height="7" rx="2.5"/></g><g clip-path="url(#wclip)"><g class="tread" id="tread"><rect x="-36" y="-16" width="1.4" height="32"/><rect x="-33" y="-16" width="1.4" height="32"/><rect x="-30" y="-16" width="1.4" height="32"/><rect x="-27" y="-16" width="1.4" height="32"/><rect x="-24" y="-16" width="1.4" height="32"/><rect x="-21" y="-16" width="1.4" height="32"/><rect x="-18" y="-16" width="1.4" height="32"/><rect x="-15" y="-16" width="1.4" height="32"/><rect x="-12" y="-16" width="1.4" height="32"/><rect x="-9" y="-16" width="1.4" height="32"/><rect x="-6" y="-16" width="1.4" height="32"/><rect x="-3" y="-16" width="1.4" height="32"/><rect x="0" y="-16" width="1.4" height="32"/><rect x="3" y="-16" width="1.4" height="32"/><rect x="6" y="-16" width="1.4" height="32"/><rect x="9" y="-16" width="1.4" height="32"/><rect x="12" y="-16" width="1.4" height="32"/><rect x="15" y="-16" width="1.4" height="32"/><rect x="18" y="-16" width="1.4" height="32"/><rect x="21" y="-16" width="1.4" height="32"/><rect x="24" y="-16" width="1.4" height="32"/><rect x="27" y="-16" width="1.4" height="32"/><rect x="30" y="-16" width="1.4" height="32"/><rect x="33" y="-16" width="1.4" height="32"/></g></g>' +
+    '<rect class="motor" x="-27" y="-9.5" width="6" height="3" rx="1"/><rect class="motor" x="-27" y="6.5" width="6" height="3" rx="1"/>' +
+    '<rect class="deck" x="-37" y="-8" width="74" height="16" rx="8"/><rect class="grip" x="-34" y="-5.5" width="68" height="11" rx="5.5"/><rect class="logo" x="-14" y="-1.2" width="28" height="2.4" rx="1.2"/></g></g></g></svg>';
   h += '<div class="wrap">';
   h += '<main id="main">';
   h += '<div class="wp l sign" id="top"><a class="pin" href="#top" tabindex="-1" aria-hidden="true"><b>S</b></a><h1>' + S.h1 + '</h1><p class="muted">' + S.bio + '</p>' +
@@ -171,7 +174,11 @@ function trailPlace(L) {
   var p = path.getPointAtLength(L), q = path.getPointAtLength(Math.min(T.total, L + 2));
   var a = L >= T.total - 2 ? 90 : Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
   $('rider').setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
-  $('rider-body').setAttribute('transform', 'rotate(' + a + ') scale(1.45)');
+  $('rider-body').setAttribute('transform', 'rotate(' + a + ') scale(1.25)');
+  var spin = ((L * 0.6) % 3 + 3) % 3, v = Math.abs(L - (T.last == null ? L : T.last));
+  T.last = L;
+  $('tread').setAttribute('transform', 'translate(' + spin.toFixed(2) + ' 0)');
+  $('rider').classList.toggle('fast', v > 4);
   $('r-ridden').style.strokeDashoffset = T.total - L;
 }
 function trailTick() {
