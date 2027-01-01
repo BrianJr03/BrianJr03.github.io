@@ -5,10 +5,10 @@ window.SITE = {
   h1: 'I build Android and iOS apps, PS5 mods, and software for the open source community.',
   bio: 'I’m Brian Jr, a software engineer with 5 years of experience, specializing in Android. This is what I make on my own time.',
   groups: [
-    { id: 'android', name: 'Android', stop: 'Android switchbacks', title: 'Android on a dual-screen handheld',
+    { id: 'android', name: 'Android', stop: 'Android', title: 'Android on a dual-screen handheld',
       lede: 'The AYN Thor is a game handheld with a second display. These five projects are built to use both.' },
-    { id: 'ios', name: 'iOS', stop: 'iOS overlook', title: 'iOS apps', lede: '' },
-    { id: 'ps5', name: 'PS5 mods', stop: 'PS5 night park', title: 'PS5 mods and tools',
+    { id: 'ios', name: 'iOS', stop: 'iOS', title: 'iOS apps', lede: '' },
+    { id: 'ps5', name: 'PS5 mods', stop: 'PS5 mods', title: 'PS5 mods and tools',
       lede: 'Small programs for GTA 6 that run on the console itself, mostly in C and C++. The mod manager ties them together: pick your mods on the TV, and it starts each one in an order that lets them work side by side.',
       note: 'Single player only, for your own console and your own copy of the game. They need a jailbroken PS5. Several build on other people’s open-source work, credited in each repo.' }
   ],
